@@ -1,0 +1,17 @@
+services:
+  model-a:
+    build: ./model_a
+  model-b:
+    build: ./model_b
+  orchestrator:
+    build: ./orchestrator
+    depends_on: [model-a, model-b]
+  gateway:
+    image: nginx:alpine
+    restart: on-failure
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./gateway/index.html:/usr/share/nginx/html/index.html:ro
+    depends_on: [model-a, model-b, orchestrator]
