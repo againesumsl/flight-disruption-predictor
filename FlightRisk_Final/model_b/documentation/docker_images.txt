@@ -1,0 +1,5 @@
+IMAGE                    ID             DISK USAGE   CONTENT SIZE   EXTRA
+flightrisk-model-b:2.0   0829840e230b        774MB          169MB   U    
+flightrisk-model-b:2.1   5f395d45cc30        774MB          169MB   U    
+flightrisk-model-b:2.2   5f395d45cc30        774MB          169MB   U    
+nginx:alpine             7fc0fb4af7bf        103MB           30MB   U    
