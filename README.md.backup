@@ -1,0 +1,20 @@
+# FlightRisk AI — Model B API
+Synthetic decision-support prototype. No real aircraft or maintenance decisions.
+
+## Run on Mac
+Install Python 3.11 if needed. Open Terminal in this extracted folder:
+
+```sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m uvicorn app:app --port 8000
+```
+Open http://127.0.0.1:8000/docs for interactive API controls. Health must return 200 before using predictions.
+
+## Docker alternative
+`docker build -t flightrisk-model-b .` then `docker run --rm -p 127.0.0.1:8000:8000 flightrisk-model-b`.
+
+## Notes
+The original uploaded artifacts are unchanged. Load only trusted joblib files. scikit-learn 1.6.1 is required by the serialized models; other dependency pins are proposed compatible versions, not verified against the original Colab environment. Report and validation tests passed in the authoring environment; live inference and Docker build remain unverified because the installed sklearn 1.8.0 cannot deserialize the artifacts. The 2025 holdout was reused, and snapshot observations are correlated. Numeric validation enforces basic bounds, not training support. No authentication or production security is provided. Model A is not included. The register matches local part/hub risks, not joint probabilities. Scenario changes are model sensitivity, not causal estimates. API timings and predictions must be verified locally before integration.

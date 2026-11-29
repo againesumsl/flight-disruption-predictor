@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.11.5, pytest-8.3.5, pluggy-1.7.0 -- /Users/johnbudinger/Downloads/model_b_api/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/johnbudinger/Downloads/model_b_api
+plugins: anyio-4.16.0
+collecting ... collected 4 items
+
+test_app.py::test_fleet PASSED                                           [ 25%]
+test_app.py::test_reports PASSED                                         [ 50%]
+test_app.py::test_validation PASSED                                      [ 75%]
+test_app.py::test_live_predictions PASSED                                [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/starlette/testclient.py:37
+  /Users/johnbudinger/Downloads/model_b_api/.venv/lib/python3.11/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 4 passed, 1 warning in 1.58s =========================

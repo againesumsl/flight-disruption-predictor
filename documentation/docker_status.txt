@@ -1,0 +1,6 @@
+CONTAINER ID   IMAGE                    COMMAND                  CREATED          STATUS          PORTS                      NAMES
+9517447327fa   nginx:alpine             "/docker-entrypoint.…"   10 minutes ago   Up 10 minutes   127.0.0.1:8081->80/tcp     flightrisk-loadbalancer
+886e3c7d51e9   flightrisk-model-b:2.1   "uvicorn dashboard:a…"   11 minutes ago   Up 8 minutes    8000/tcp                   flightrisk-b-replica
+84ff5c25d5e4   nginx:alpine             "/docker-entrypoint.…"   15 minutes ago   Up 15 minutes   127.0.0.1:8080->80/tcp     flightrisk-router
+1d4f11f15b8b   flightrisk-model-b:2.2   "uvicorn dashboard:a…"   18 minutes ago   Up 18 minutes   127.0.0.1:8003->8000/tcp   flightrisk-b-v22
+e561a4af0182   flightrisk-model-b:2.1   "uvicorn dashboard:a…"   21 minutes ago   Up 21 minutes   127.0.0.1:8002->8000/tcp   flightrisk-b-v21
